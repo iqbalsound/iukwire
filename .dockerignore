@@ -1,0 +1,33 @@
+# Build artifacts
+/target/
+
+# Git
+.git/
+.gitignore
+.dockerignore
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+logs/
+*.log
+
+# Documentation and non-essential files
+README.md
+ROADMAP.md
+LICENSE
+RELEASE.md
+iukwire-*.tar.gz
+
+# Assets we don't need in container
+assets/iukwire.gif
+
+# Scripts (not needed in container)
+scripts/
+
+# CI/CD (already in repo context)
+.github/

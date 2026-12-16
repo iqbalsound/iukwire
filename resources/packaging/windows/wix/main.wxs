@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='windows-1252'?>
+<Wix xmlns='http://schemas.microsoft.com/wix/2006/wi'>
+
+    <!-- Define platform-specific variables based on target architecture -->
+    <?if $(sys.BUILDARCH) = x64 or $(sys.BUILDARCH) = arm64 ?>
+        <?define Win64 = "yes" ?>
+        <?define PlatformProgramFilesFolder = "ProgramFiles64Folder" ?>
+    <?else ?>
+        <?define Win64 = "no" ?>
+        <?define PlatformProgramFilesFolder = "ProgramFilesFolder" ?>
+    <?endif ?>
+
+    <Product
+        Id='*'
+        Name='Iukwire'
+        UpgradeCode='98dfd5ed-921e-4eea-9fbd-a5c1e3e7f9b6'
+        Manufacturer='Iqbal Uddin Khan'
+        Language='1033'
+        Codepage='1252'
+        Version='$(var.Version)'>
+
+        <Package Id='*'
+            Keywords='Installer'
+            Description='Iukwire Network Monitor Installer'
+            Manufacturer='Iqbal Uddin Khan'
+            InstallerVersion='500'
+            Languages='1033'
+            Compressed='yes'
+            SummaryCodepage='1252'
+            Platform='$(var.Platform)'
+            />
+
+        <MajorUpgrade
+            DowngradeErrorMessage="A newer version of [ProductName] is already installed."
+            Schedule="afterInstallInitialize"
+            AllowSameVersionUpgrades="yes" />
+
+        <Media Id='1' Cabinet='iukwire.cab' EmbedCab='yes' DiskPrompt="CD-ROM #1" />
+        <Property Id='DiskPrompt' Value="Iukwire Installation [1]" />
+
+        <Directory Id='TARGETDIR' Name='SourceDir'>
+            <Directory Id='$(var.PlatformProgramFilesFolder)'>
+                <Directory Id='APPLICATIONROOTDIRECTORY' Name='Iukwire'>
+                    <Component Id='MainExecutable' Guid='*' Win64='$(var.Win64)'>
+                        <File Id='IukwireExe'
+                            Name='iukwire.exe'
+                            DiskId='1'
+                            Source='$(var.CargoTargetBinDir)\iukwire.exe'
+                            KeyPath='yes'/>
+                        <Environment Id='PATH' Name='PATH' Value='[APPLICATIONROOTDIRECTORY]'
+                            Permanent='no' Part='last' Action='set' System='yes' />
+                    </Component>
+                    <Component Id='AppIcon' Guid='*' Win64='$(var.Win64)'>
+                        <File Id='IukwireIco'
+                            Name='iukwire.ico'
+                            DiskId='1'
+                            Source='resources\packaging\windows\graphics\iukwire.ico'/>
+                    </Component>
+                </Directory>
+            </Directory>
+
+            <Directory Id="ProgramMenuFolder">
+                <Directory Id="ApplicationProgramsFolder" Name="Iukwire">
+                    <Component Id="ApplicationShortcut" Guid="*" Win64="$(var.Win64)">
+                        <Shortcut Id="ApplicationStartMenuShortcut"
+                            Name="Iukwire"
+                            Description="Cross-platform network monitoring tool"
+                            Target="[APPLICATIONROOTDIRECTORY]iukwire.exe"
+                            WorkingDirectory="APPLICATIONROOTDIRECTORY"
+                            Icon="iukwire.ico"/>
+                        <RemoveFolder Id="ApplicationProgramsFolder" On="uninstall"/>
+                        <RegistryValue Root="HKCU" Key="Software\IqbalUddinKhan\IUKWire" Name="installed" Type="integer" Value="1" KeyPath="yes"/>
+                    </Component>
+                </Directory>
+            </Directory>
+        </Directory>
+
+        <Icon Id="iukwire.ico" SourceFile="resources\packaging\windows\graphics\iukwire.ico" />
+        <Property Id="ARPPRODUCTICON" Value="iukwire.ico" />
+
+        <Feature
+            Id='Complete'
+            Title='Iukwire'
+            Description='Complete installation of Iukwire Network Monitor'
+            Level='1'
+            ConfigurableDirectory='APPLICATIONROOTDIRECTORY'>
+            <ComponentRef Id='MainExecutable' />
+            <ComponentRef Id='AppIcon' />
+            <ComponentRef Id='ApplicationShortcut' />
+        </Feature>
+
+    </Product>
+</Wix>

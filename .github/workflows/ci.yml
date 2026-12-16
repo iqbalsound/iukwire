@@ -1,0 +1,11 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libpcap-dev libelf-dev zlib1g-dev clang pkg-config
+      - run: rustup toolchain install stable --profile minimal
+      - run: cargo build --locked
+      - run: cargo test --locked --workspace

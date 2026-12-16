@@ -1,0 +1,41 @@
+# Modified by Iqbal Uddin Khan, 2026. See NOTICE.
+[package]
+name = "iukwire-capture"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "libpcap/Npcap-based packet-capture backend for iukwire: device selection, BPF filters, macOS PKTAP, TUN/TAP, and a raw-frame reader"
+repository.workspace = true
+documentation = "https://docs.rs/iukwire-capture"
+readme = "README.md"
+license.workspace = true
+keywords = ["network", "packet", "capture", "pcap", "bpf"]
+categories = ["network-programming"]
+
+[lib]
+name = "iukwire_capture"
+path = "src/lib.rs"
+
+# This crate yields raw frames + DLT only; parsing is iukwire-core's job. It
+# deliberately does NOT depend on iukwire-core, so a consumer wanting just a
+# capture source isn't forced to compile the full analysis stack (ring, aes,
+# maxminddb, ...). Pair it with iukwire-core at the application layer.
+[dependencies]
+anyhow.workspace = true
+log.workspace = true
+pcap.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_NetworkManagement_Ndis",
+    "Win32_System_Threading",
+] }
+
+[target.'cfg(windows)'.dev-dependencies]
+windows = { workspace = true, features = ["Win32_Security"] }

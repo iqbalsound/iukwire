@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="96" viewBox="0 0 384 96"><title>IUKWire</title>
+<g transform="scale(.1875)"><rect x="24" y="24" width="464" height="464" rx="108" fill="#0A0E2A"/><g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M104 168 L176 352 L256 224 L336 352 L408 168" stroke="#00F0FF" stroke-width="34"/></g>
+<g stroke="#0A0E2A" stroke-width="10"><circle cx="104" cy="168" r="34" fill="#A78BFA"/><circle cx="176" cy="352" r="34" fill="#7C3AED"/>
+<circle cx="256" cy="224" r="34" fill="#FF2EE6"/><circle cx="336" cy="352" r="34" fill="#7C3AED"/><circle cx="408" cy="168" r="34" fill="#39FF14"/></g></g>
+<text x="112" y="64" font-family="Trebuchet MS, Arial, sans-serif" font-size="50" font-weight="bold" fill="#FFFFFF">IUK<tspan fill="#7C3AED">Wire</tspan></text></svg>

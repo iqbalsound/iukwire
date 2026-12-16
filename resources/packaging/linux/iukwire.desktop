@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Iukwire
+Comment=Real-Time network monitoring tool
+Exec=iukwire
+Icon=iukwire
+Terminal=true
+Categories=Network;Monitor;System;
+Keywords=network;monitoring;packet;capture;terminal;
+StartupNotify=false
