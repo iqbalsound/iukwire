@@ -204,6 +204,9 @@ depends = "libc6 (>= 2.35), libgcc-s1, libpcap0.8 | libpcap0.8t64, libelf1 | lib
 section = "net"
 priority = "optional"
 assets = [
+    ["LICENSE", "usr/share/doc/iukwire-monitor/", "644"],
+    ["LICENSE-APACHE", "usr/share/doc/iukwire-monitor/", "644"],
+    ["NOTICE", "usr/share/doc/iukwire-monitor/", "644"],
     [
         "target/release/iukwire",
         "usr/bin/",
@@ -241,6 +244,9 @@ depends = "libc6 (>= 2.35), libgcc-s1, libelf1 | libelf1t64, zlib1g"
 
 [package.metadata.generate-rpm]
 assets = [
+    { source = "LICENSE", dest = "/usr/share/doc/iukwire-monitor/LICENSE", mode = "644" },
+    { source = "LICENSE-APACHE", dest = "/usr/share/doc/iukwire-monitor/LICENSE-APACHE", mode = "644" },
+    { source = "NOTICE", dest = "/usr/share/doc/iukwire-monitor/NOTICE", mode = "644" },
     { source = "target/release/iukwire", dest = "/usr/bin/iukwire", mode = "755" },
     { source = "README.md", dest = "/usr/share/doc/iukwire-monitor/README.md", mode = "644" },
     { source = "resources/packaging/linux/graphics/iukwire.png", dest = "/usr/share/icons/hicolor/256x256/apps/iukwire.png", mode = "644" },

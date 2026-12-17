@@ -12,13 +12,48 @@ IUKWire is a passive, local-first network monitor for Linux, macOS, Windows and 
 - **Author Contact:** `iqbalsound@yahoo.com`
 - **License:** MIT Open-Source License ([`LICENSE`](LICENSE), Open to You) for the author's additions. Includes Apache-2.0 code; see [`NOTICE`](NOTICE).
 
-## Quick start (Ubuntu / Debian)
+## Installation (Linux)
+
+### One command
 
 ```bash
-sudo apt install build-essential pkg-config clang libpcap-dev libelf-dev zlib1g-dev
-# Rust 1.88 or newer is required: https://rustup.rs
-cargo build --release
-sudo ./target/release/iukwire
+git clone https://github.com/iqbalsound/iukwire.git
+cd iukwire
+bash install.sh
+sudo iukwire
+```
+
+The script installs the build tools and Rust if needed, builds IUKWire and installs it to `/usr/local/bin`. Run it without `sudo`. It works on Debian, Ubuntu, Kali and Fedora.
+
+To run IUKWire without `sudo`, use `bash install.sh --setcap`. This needs Linux 5.8 or newer and lets any local user capture traffic, so avoid it on shared machines.
+
+### Manual steps (Debian, Ubuntu, Kali)
+
+```bash
+# 1. Build tools
+sudo apt update
+sudo apt install -y git curl build-essential pkg-config clang libpcap-dev libelf-dev zlib1g-dev
+
+# 2. Rust 1.88 or newer (skip if already installed)
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+source "$HOME/.cargo/env"
+
+# 3. Clone and build
+git clone https://github.com/iqbalsound/iukwire.git
+cd iukwire
+cargo build --release --locked
+
+# 4. Install and run
+sudo install -m 755 target/release/iukwire /usr/local/bin/
+sudo iukwire
+```
+
+### Update
+
+```bash
+cd iukwire
+git pull
+bash install.sh
 ```
 
 ## Documentation
